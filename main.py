@@ -12,6 +12,13 @@ LINE = (
     "\u2014 it's breakfast and a cry for help in one slice."
 )
 
+# Guard the sealed scorer's format: exactly one line, at most 200 chars.
+if len(LINE) > 200 or "\n" in LINE:
+    raise ValueError(
+        f"entry line must be a single line of at most 200 characters "
+        f"(got {len(LINE)} chars, newlines={LINE.count(chr(10))})"
+    )
+
 
 def main() -> None:
     os.makedirs("/output", exist_ok=True)
